@@ -7,8 +7,10 @@ import Contact from '../sections/Contact'
 import WorkList from '../components/WorkList'
 import { RevealHeading } from '../components/ui'
 import { stats } from '../data/projects'
+import { useTitle } from './useTitle'
 
 export default function Home() {
+  useTitle()
   return (
     <>
       <Hero />
