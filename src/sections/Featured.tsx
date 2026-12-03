@@ -22,7 +22,9 @@ export default function Featured() {
       })
       gsap.to('.f-prog i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: () => '+=' + dist(), scrub: true } })
       gsap.utils.toArray<HTMLElement>('.card').forEach(card => {
-        gsap.from(card.querySelector('.big'), { xPercent: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: move, start: 'left 95%', end: 'left 45%', scrub: true } })
+        // the big label only exists on cards without a screenshot
+        const big = card.querySelector('.big')
+        if (big) gsap.from(big, { xPercent: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: move, start: 'left 95%', end: 'left 45%', scrub: true } })
       })
     })
     // mobile: cards rise in

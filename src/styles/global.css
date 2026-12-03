@@ -84,7 +84,7 @@ button.chip[aria-pressed='true'] { background: var(--ink); color: var(--on-ink);
 @media (max-width: 600px) { .obj.many { display: none; } }
 
 /* hero */
-.hero { padding-top: 150px; padding-bottom: 80px; }
+.hero { padding-top: 150px; padding-bottom: 80px; overflow-x: clip; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .hero .h1 { margin: 14px 0 22px; }
 .hero .btns { margin-top: 28px; }

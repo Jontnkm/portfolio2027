@@ -19,7 +19,7 @@ export default function WorkDetail() {
   useGSAP(() => {
     if (!motionOn || !p) return
     gsap.from('.meta-grid > div', { y: 24, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out', delay: 0.2 })
-    gsap.fromTo('.hero-shot', { clipPath: 'inset(12% 8% 12% 8% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 12px)', ease: 'none', scrollTrigger: { trigger: '.hero-shot', start: 'top 90%', end: 'top 30%', scrub: true } })
+    if (p.shots !== false) gsap.fromTo('.hero-shot', { clipPath: 'inset(12% 8% 12% 8% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 12px)', ease: 'none', scrollTrigger: { trigger: '.hero-shot', start: 'top 90%', end: 'top 30%', scrub: true } })
     gsap.utils.toArray<HTMLElement>('.story > section, .gallery > *').forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }))
   }, { scope: root, dependencies: [motionOn, slug], revertOnUpdate: true })
 
