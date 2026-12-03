@@ -4,7 +4,8 @@ import { projects, stats } from '../data/projects'
 import { gsap, useGSAP, useMotion } from '../motion/MotionContext'
 import { useMagnetic } from '../components/ui'
 
-const STAMPS = projects.filter(p => p.certified).slice(0, 8)
+// every certified project gets a stamp (12 fills a 4 x 3 grid)
+const STAMPS = projects.filter(p => p.certified)
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -55,9 +56,9 @@ export default function Hero() {
               <Link ref={secondary} className="btn" to="/accessibility">접근성 이야기</Link>
             </div>
           </div>
-          <ul className="stamps" aria-label="인증마크를 받은 프로젝트 일부">
+          <ul className="stamps" aria-label={`인증마크를 받은 프로젝트 ${STAMPS.length}곳`}>
             {STAMPS.map((p, i) => (
-              <li key={p.slug} className={'stamp' + (i % 3 === 0 ? ' filled' : '')}>
+              <li key={p.slug} className={'stamp' + (i % 5 === 0 ? ' filled' : '')}>
                 <span className="rip" aria-hidden="true" />
                 <span><b>인증</b>{p.short}</span>
               </li>
