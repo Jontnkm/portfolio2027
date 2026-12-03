@@ -43,7 +43,7 @@ export default function WorkDetail() {
             <div><dt>기간</dt><dd>{s.period ?? '입력 필요'}</dd></div>
             <div><dt>역할</dt><dd>{p.role}</dd></div>
             <div><dt>퍼블리싱 기여도</dt><dd className="num">{p.contribution}%</dd></div>
-            <div><dt>사이트</dt><dd>{p.url ? <a href={p.url} target="_blank" rel="noreferrer">바로가기 ↗</a> : '주소 확인 필요'}</dd></div>
+            <div><dt>사이트</dt><dd>{p.closed ? '서비스 종료' : p.url ? <a href={p.url} target="_blank" rel="noreferrer">바로가기 ↗</a> : '주소 확인 필요'}</dd></div>
           </dl>
         </div>
       </header>

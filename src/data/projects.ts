@@ -7,6 +7,8 @@ export type Project = {
   contribution: number // 퍼블리싱 기여도 %
   certified: boolean // 웹표준·웹접근성 인증마크
   url?: string
+  /** true: 서비스가 종료돼 링크 대신 '서비스 종료'를 표시합니다. */
+  closed?: boolean
   featured?: boolean
   /** false: 사이트에 접근할 수 없어 캡처 영역을 아예 숨기고 텍스트만 보여 줍니다. */
   shots?: false
@@ -196,7 +198,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'btv', name: 'SK BTV우리동네광고', short: 'BTV', sector: '민간', role: 'UI/UX PL', contribution: 50, certified: false, url: 'https://btvtownad.com/', shots: false,
+    slug: 'btv', name: 'SK BTV우리동네광고', short: 'BTV', sector: '민간', role: 'UI/UX PL', contribution: 50, certified: false, closed: true, shots: false,
     summary: 'SK브로드밴드 Btv 우리동네광고 플랫폼 리뉴얼에서 퍼블리싱 파트를 총괄했습니다. 광고 상품을 보여 주는 동적 컴포넌트 구조와 SCSS 믹스인·변수 체계를 설계했습니다.',
     story: {
       period: '2024.08 ~ 2024.10',
@@ -223,9 +225,9 @@ export const projects: Project[] = [
       stack: ['HTML5', 'CSS3', 'JavaScript (ES6+)'],
     },
   },
-  // 사이트 접속 불가(시간 초과). 서비스 설명은 공개 기사 기준. 기간·팀은 확인 필요.
+  // 서비스 종료(사이트 접속 불가). 서비스 설명은 공개 기사 기준.
   {
-    slug: 'moducoding', name: '휴넷 모두의코딩', short: '모두의코딩', sector: '민간', role: '퍼블리싱', contribution: 100, certified: false, url: 'https://www.moducoding.com/', shots: false,
+    slug: 'moducoding', name: '휴넷 모두의코딩', short: '모두의코딩', sector: '민간', role: '퍼블리싱', contribution: 100, certified: false, closed: true, shots: false,
     summary: '휴넷모두의코딩의 SW 개발 역량 교육 플랫폼 모두의코딩 사이트 퍼블리싱을 전담했습니다.',
     story: {
       overview: '기업교육 전문회사 휴넷 계열의 휴넷모두의코딩이 운영하는 코딩 교육 플랫폼입니다. SW 개발 역량 진단과 교육 서비스를 제공합니다.',
@@ -242,6 +244,8 @@ export const stats = {
   pl: projects.filter(p => p.role === 'UI/UX PL').length,
   public: projects.filter(p => p.sector === '공공').length,
   private: projects.filter(p => p.sector === '민간').length,
+  /** 퍼블리싱 기여도 100% 프로젝트 수 */
+  full: projects.filter(p => p.contribution === 100).length,
 }
 
 export const featured = projects.filter(p => p.featured)
