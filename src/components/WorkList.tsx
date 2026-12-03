@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { projects, stats, type Project } from '../data/projects'
+import { hasDetail, projects, stats, type Project } from '../data/projects'
 import { gsap, Flip, ScrollTrigger, useGSAP, useMotion, finePointer } from '../motion/MotionContext'
 import { shade } from './ui'
+import { shotUrl } from '../data/shots'
 
 type Filter = 'all' | 'cert' | 'pl' | 'pub' | 'pri'
 const FILTERS: { key: Filter; label: string; test: (p: Project) => boolean }[] = [
@@ -12,8 +13,6 @@ const FILTERS: { key: Filter; label: string; test: (p: Project) => boolean }[] =
   { key: 'pub', label: `공공 ${stats.public}`, test: p => p.sector === '공공' },
   { key: 'pri', label: `민간 ${stats.private}`, test: p => p.sector === '민간' },
 ]
-// Projects with a written case study get a link; others show as plain rows.
-const hasDetail = (p: Project) => Boolean(p.featured || p.story)
 
 export default function WorkList({ limit, heading }: { limit?: number; heading: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
@@ -48,16 +47,42 @@ export default function WorkList({ limit, heading }: { limit?: number; heading: 
     const pv = preview.current
     const px = gsap.quickTo(pv, 'x', { duration: 0.5, ease: 'power3' }), py = gsap.quickTo(pv, 'y', { duration: 0.5, ease: 'power3' })
     const move = (e: MouseEvent) => { px(e.clientX + 24); py(e.clientY - 90) }
-    const enter = (e: Event) => {
-      const row = e.currentTarget as HTMLElement
-      pv.querySelector('.big')!.textContent = row.dataset.short ?? ''
-      gsap.to(pv, { opacity: 1, scale: 1, backgroundColor: shade(Number(row.dataset.i)), duration: 0.35, ease: 'power3.out' })
+    const img = pv.querySelector('img')!
+    const big = pv.querySelector<HTMLElement>('.big')!
+    // preload so switching rows never shows the previous project's image
+    root.current.querySelectorAll<HTMLElement>('.row[data-img]').forEach(r => { new Image().src = r.dataset.img! })
+    let current: HTMLElement | null = null
+    const show = (row: HTMLElement) => {
+      const src = row.dataset.img
+      img.onload = null
+      if (src) {
+        if (img.getAttribute('src') !== src) {
+          img.style.visibility = 'hidden'
+          img.onload = () => { img.style.visibility = '' }
+          img.src = src
+          if (img.complete) img.style.visibility = ''
+        }
+        img.hidden = false
+      } else img.hidden = true
+      big.textContent = src ? '' : row.dataset.short ?? ''
+      gsap.to(pv, { opacity: 1, scale: 1, backgroundColor: shade(Number(row.dataset.i)), duration: 0.35, ease: 'power3.out', overwrite: 'auto' })
     }
-    const leave = () => gsap.to(pv, { opacity: 0, scale: 0.6, duration: 0.3 })
-    const rows = Array.from(root.current.querySelectorAll<HTMLElement>('.row'))
+    // overwrite: a hide must cancel a show that is still running (and vice versa)
+    const hide = () => { gsap.to(pv, { opacity: 0, scale: 0.6, duration: 0.3, overwrite: 'auto' }) }
+    // delegated, so rows re-created by the filter keep working
+    const over = (e: MouseEvent) => {
+      const row = (e.target as Element).closest<HTMLElement>('.row')
+      if (row === current) return
+      current = row
+      if (!row) hide()
+      else show(row)
+    }
+    const list = root.current.querySelector<HTMLElement>('.list')!
     addEventListener('mousemove', move)
-    rows.forEach(r => { r.addEventListener('mouseenter', enter); r.addEventListener('mouseleave', leave) })
-    return () => { removeEventListener('mousemove', move); rows.forEach(r => { r.removeEventListener('mouseenter', enter); r.removeEventListener('mouseleave', leave) }) }
+    list.addEventListener('mouseover', over)
+    const leave = () => { current = null; hide() }
+    list.addEventListener('mouseleave', leave)
+    return () => { removeEventListener('mousemove', move); list.removeEventListener('mouseover', over); list.removeEventListener('mouseleave', leave) }
   }, { scope: root, dependencies: [motionOn], revertOnUpdate: true })
 
   return (
@@ -81,16 +106,20 @@ export default function WorkList({ limit, heading }: { limit?: number; heading: 
             <span className="num">{p.contribution}%</span>
             <span className="c">{p.certified ? '인증마크 획득' : ''}</span>
           </>
+          const data = {
+            'data-flip-id': p.slug, 'data-short': p.short, 'data-i': i,
+            'data-img': p.shots === false ? undefined : shotUrl(p.slug, 1),
+          }
           return (
             <li key={p.slug} style={{ display: 'contents' }}>
               {hasDetail(p)
-                ? <Link className="row" to={`/work/${p.slug}`} data-flip-id={p.slug} data-short={p.short} data-i={i} data-cursor="보기">{cells}</Link>
-                : <div className="row" data-flip-id={p.slug} data-short={p.short} data-i={i}>{cells}</div>}
+                ? <Link className="row" to={`/work/${p.slug}`} {...data} data-cursor="보기">{cells}</Link>
+                : <div className="row" {...data}>{cells}</div>}
             </li>
           )
         })}
       </ul>
-      <div className="preview" ref={preview} aria-hidden="true"><div className="big" /></div>
+      <div className="preview" ref={preview} aria-hidden="true"><img alt="" hidden /><div className="big" /></div>
     </div>
   )
 }

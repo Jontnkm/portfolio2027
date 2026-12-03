@@ -1,25 +1,28 @@
 import { useRef, type ReactNode } from 'react'
 import type { Project } from '../data/projects'
+import { shotUrl } from '../data/shots'
 import { gsap, useGSAP, useMotion } from '../motion/MotionContext'
 
 const SHADES = ['#2D4FD6', '#1F3AA8', '#3C5EEA']
 export const shade = (i: number) => SHADES[i % SHADES.length]
 
-/** Thumbnail: shows project art until a real screenshot is added (public/images/work/<slug>.jpg + project.image). */
-export function Thumb({ project, index, image }: { project: Project; index: number; image?: string }) {
+/** Thumbnail: shows project art until a real screenshot is added (src/assets/work/<slug>-1.jpg). */
+export function Thumb({ project, index }: { project: Project; index: number }) {
+  const image = shotUrl(project.slug, 1)
   return (
     <div className="thumb" style={{ background: shade(index) }}>
       {image ? <img src={image} alt="" /> : <>
         <div className="art" />
         <span className="tag">화면 캡처 자리</span>
       </>}
-      <span className="big" aria-hidden="true">{project.short}</span>
+      {!image && <span className="big" aria-hidden="true">{project.short}</span>}
     </div>
   )
 }
 
-/** Screenshot placeholder box. */
-export function Shot({ label, className = '', style }: { label: string; className?: string; style?: React.CSSProperties }) {
+/** Screenshot box: the image when there is one, otherwise a labelled placeholder. */
+export function Shot({ label, src, alt, className = '', style }: { label: string; src?: string; alt?: string; className?: string; style?: React.CSSProperties }) {
+  if (src) return <div className={'shot has-img ' + className} style={style}><img src={src} alt={alt ?? ''} loading="lazy" /></div>
   return <div className={'shot ' + className} style={style} role="img" aria-label={label}>{label}</div>
 }
 

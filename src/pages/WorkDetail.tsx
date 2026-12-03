@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { featured, findProject, projects } from '../data/projects'
+import { findProject, nextProject } from '../data/projects'
 import { gsap, useGSAP, useMotion } from '../motion/MotionContext'
 import { RevealHeading, Shot } from '../components/ui'
+import { shotUrl } from '../data/shots'
 import NotFound from './NotFound'
 import { useTitle } from './useTitle'
 
@@ -24,8 +25,7 @@ export default function WorkDetail() {
 
   if (!p) return <NotFound />
   const s = p.story ?? {}
-  const pool = featured.length > 1 ? featured : projects
-  const next = pool[(pool.indexOf(p) + 1) % pool.length] ?? pool[0]
+  const next = nextProject(p)
 
   return (
     <div ref={root}>
@@ -48,7 +48,9 @@ export default function WorkDetail() {
         </div>
       </header>
 
-      <div className="pad"><div className="in"><Shot className="hero-shot" label={`${p.name} 메인 화면 캡처 자리`} style={{ aspectRatio: '16 / 8' }} /></div></div>
+      {p.shots !== false && (
+        <div className="pad"><div className="in"><Shot className="hero-shot" src={shotUrl(p.slug, 1)} alt={`${p.name} 메인 화면`} label={`${p.name} 메인 화면 캡처 자리`} style={{ aspectRatio: '16 / 8' }} /></div></div>
+      )}
 
       <div className="pad">
         <div className="in story">
@@ -60,19 +62,23 @@ export default function WorkDetail() {
             <h2>맡은 일</h2>
             {s.roles?.length ? <ul className="roles">{s.roles.map(r => <li key={r}>{r}</li>)}</ul> : <Guide>직접 한 일을 3~5줄 목록으로. 예: 마크업 규칙 수립, 공통 컴포넌트 제작, 인증 심사 대응.</Guide>}
           </section>
-          <section>
-            <h2>어려웠던 점과 해결</h2>
-            {s.challenge ? <p>{s.challenge}</p> : <Guide>인증 심사에서 지적받은 항목이나 복잡했던 화면 하나를 골라, 문제 → 해결 → 결과 순서로 적어 주세요.</Guide>}
-          </section>
+          {s.stack?.length ? (
+            <section>
+              <h2>사용 기술</h2>
+              <ul className="chips" aria-label="사용 기술">{s.stack.map(t => <li key={t} className="chip">{t}</li>)}</ul>
+            </section>
+          ) : null}
           <section>
             <h2>팀</h2>
             {s.team ? <p>{s.team}</p> : <Guide>팀 구성과 내 위치. 예: 기획 2 · 디자인 2 · 퍼블리싱 3(PL) · 개발 5.</Guide>}
           </section>
-          <div className="gallery">
-            <Shot label="PC 화면 캡처 자리" />
-            <Shot label="PC 상세 화면 캡처 자리" />
-            <Shot className="phone" label="모바일 화면 캡처 자리" />
-          </div>
+          {p.shots !== false && (
+            <div className="gallery">
+              <Shot src={shotUrl(p.slug, 2)} alt={`${p.name} PC 서브 화면`} label="PC 화면 캡처 자리" />
+              <Shot src={shotUrl(p.slug, 3)} alt={`${p.name} PC 상세 화면`} label="PC 상세 화면 캡처 자리" />
+              <Shot className="phone" src={shotUrl(p.slug, 4)} alt={`${p.name} 모바일 화면`} label="모바일 화면 캡처 자리" />
+            </div>
+          )}
         </div>
       </div>
 

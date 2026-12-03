@@ -49,7 +49,7 @@ export default function Featured() {
       <div className="f-head pad in">
         <div>
           <RevealHeading id="featured-title">대표 작업</RevealHeading>
-          <p className="muted">PL로 기준을 세우고 인증까지 끝낸 프로젝트</p>
+          <p className="muted">기준을 세우고 웹접근성 인증까지 끝낸 프로젝트</p>
         </div>
         <div className="f-prog" aria-hidden="true"><i /></div>
       </div>

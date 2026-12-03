@@ -14,9 +14,8 @@ npm run build    # 타입 검사 + dist/ 생성 (+ 404.html SPA 폴백)
 
 | 무엇 | 어디 |
 | --- | --- |
-| 이메일 · 이력서 링크 | `src/data/profile.ts` |
+| 이메일 · GitHub 링크 | `src/data/profile.ts` |
 | 프로젝트 목록 · 사례 원고(`story`) | `src/data/projects.ts` |
-| 공항철도(AREX) 실제 주소 | `src/data/projects.ts`의 `arex.url` |
 | 화면 캡처 | `public/images/work/` 에 넣고 `Thumb`/`Shot`에 연결 |
 
 사례 원고가 비어 있으면 상세 페이지에 '작성 가이드'가 보입니다.

@@ -19,6 +19,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); word-break: keep-all; overflow-x: clip; position: relative; }
 img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.15; }
@@ -53,6 +54,7 @@ main, footer { position: relative; z-index: 1; }
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 24px; min-height: 48px; border-radius: 4px; border: 1.5px solid var(--ink); background: var(--bg); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; cursor: pointer; }
 .btn.primary { background: var(--ink); color: var(--on-ink); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+ul.chips { list-style: none; margin: 0; padding: 0; align-content: start; }
 .chip { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 500; white-space: nowrap; background: var(--bg); color: var(--ink); }
 .chip.accent { border-color: var(--accent); color: var(--accent); }
 button.chip { cursor: pointer; min-height: 40px; padding: 6px 14px; font-size: 14px; }
@@ -76,6 +78,8 @@ button.chip[aria-pressed='true'] { background: var(--ink); color: var(--on-ink);
 .cur { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--accent); }
 .cring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1.5px solid var(--accent); display: grid; place-content: center; font-size: 12px; font-weight: 700; color: #fff; }
 .motion-off .glow, .motion-off .cur, .motion-off .cring { display: none; }
+/* custom cursor active: hide the native arrow */
+.custom-cursor, .custom-cursor * { cursor: none !important; }
 @media (pointer: coarse) { .glow, .cur, .cring, .preview { display: none !important; } }
 @media (max-width: 600px) { .obj.many { display: none; } }
 
@@ -106,7 +110,8 @@ button.chip[aria-pressed='true'] { background: var(--ink); color: var(--on-ink);
 .track { display: flex; gap: 28px; padding-block: 44px 96px; width: max-content; padding-left: var(--gutter); padding-right: var(--gutter); }
 .card { width: min(62vw, 720px); background: var(--bg); border: 1px solid var(--line-soft); border-radius: 10px; overflow: hidden; text-decoration: none; display: block; will-change: transform; }
 .thumb { aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: var(--accent); }
-.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.card:hover .thumb img { transform: scale(1.04); }
 .thumb .art { position: absolute; inset: -10%; background: repeating-linear-gradient(135deg, transparent 0 22px, rgba(255, 255, 255, 0.08) 22px 44px); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .thumb .big { position: absolute; left: 6%; bottom: 8%; font: 900 clamp(40px, 7vw, 96px) / 0.9 var(--font-num); color: #fff; letter-spacing: -0.03em; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .thumb .tag { position: absolute; right: 5%; top: 8%; color: #fff; font-size: 14px; border: 1.5px solid #fff; border-radius: 99px; padding: 3px 12px; }
@@ -134,6 +139,7 @@ button.chip[aria-pressed='true'] { background: var(--ink); color: var(--on-ink);
 a.row:hover::after { transform: scaleX(1); }
 a.row:hover .n { transform: translateX(10px); }
 .preview { position: fixed; left: 0; top: 0; width: 300px; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; pointer-events: none; z-index: 15; opacity: 0; transform: scale(0.6); background: var(--accent); }
+.preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .preview .big { position: absolute; left: 8%; bottom: 10%; font: 900 40px / 0.95 var(--font-num); color: #fff; }
 .motion-off .preview { display: none; }
 
@@ -184,7 +190,8 @@ a.row:hover .n { transform: translateX(10px); }
 .meta-grid dd { margin: 4px 0 0; font-weight: 500; }
 .meta-grid dd.num { font-size: 40px; color: var(--accent); line-height: 1.1; }
 .shot { background: var(--surface); border-radius: 12px; display: grid; place-content: center; color: var(--muted); font-size: 15px; overflow: hidden; }
-.shot img { width: 100%; height: 100%; object-fit: cover; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.shot.has-img { display: block; border: 1px solid var(--line-soft); }
 .story { display: grid; gap: 0; padding-block: 72px; }
 .story > section { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; padding-block: 24px; border-top: 1px solid var(--line-soft); }
 .story h2 { font-size: 22px; font-weight: 700; }
@@ -192,8 +199,11 @@ a.row:hover .n { transform: translateX(10px); }
 .roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 18px; }
 .roles li::before { content: '—'; color: var(--accent); margin-right: 10px; }
 .gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 264px; gap: 24px; margin-top: 24px; }
-.gallery .shot { height: 540px; }
-.gallery .phone { border-radius: 28px; border: 2px solid var(--ink); }
+/* phone box matches the mobile capture (390 x 664); PC shots stretch to the same row height */
+.gallery .shot { position: relative; min-height: 0; }
+.gallery .shot img { position: absolute; inset: 0; }
+.gallery .phone { border-radius: 28px; border: 2px solid var(--ink); aspect-ratio: 390 / 664; align-self: start; }
+.gallery .phone img { object-fit: contain; background: #fff; }
 .next { background: var(--surface); padding-block: 96px; display: grid; gap: 16px; margin-top: 112px; }
 .next a.title { text-decoration: none; }
 .table { width: 100%; border-collapse: collapse; }
@@ -221,7 +231,7 @@ a.row:hover .n { transform: translateX(10px); }
   .story > section { grid-template-columns: 1fr; gap: 12px; }
   .gallery { grid-template-columns: 1fr; }
   .gallery .shot { height: auto; aspect-ratio: 16 / 10; }
-  .gallery .phone { aspect-ratio: 9 / 16; max-width: 280px; }
+  .gallery .phone { aspect-ratio: 390 / 664; width: 100%; max-width: 300px; }
   .motion-off .track { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {

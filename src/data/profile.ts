@@ -2,7 +2,6 @@
 export const profile = {
   name: '김태형',
   role: '웹 퍼블리셔 · UI 개발자',
-  email: '', // TODO: 공개용 이메일 주소
+  email: 'jonatkim@naver.com',
   github: 'https://github.com/Jontnkm',
-  resumeUrl: '', // TODO: public/resume.pdf 를 넣고 'resume.pdf' 로 바꾸세요
 }

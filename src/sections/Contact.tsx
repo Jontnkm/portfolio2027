@@ -38,7 +38,6 @@ export default function Contact() {
         </p>
         <div className="btns">
           <MagneticLink className="btn primary" href={profile.github} target="_blank" rel="noreferrer">GitHub</MagneticLink>
-          {profile.resumeUrl && <MagneticLink className="btn" href={profile.resumeUrl} target="_blank" rel="noreferrer">이력서</MagneticLink>}
         </div>
       </div>
     </section>

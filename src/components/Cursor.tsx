@@ -34,10 +34,11 @@ export default function Cursor() {
       label.textContent = ''
       gsap.to(ring.current, { scale: 1, backgroundColor: 'rgba(45,79,214,0)', duration: 0.25 })
     }
+    document.documentElement.classList.add('custom-cursor')
     addEventListener('mousemove', move)
     document.addEventListener('mouseover', over)
     document.addEventListener('mouseout', out)
-    return () => { removeEventListener('mousemove', move); document.removeEventListener('mouseover', over); document.removeEventListener('mouseout', out) }
+    return () => { document.documentElement.classList.remove('custom-cursor'); removeEventListener('mousemove', move); document.removeEventListener('mouseover', over); document.removeEventListener('mouseout', out) }
   }, { dependencies: [motionOn], revertOnUpdate: true })
 
   return (
