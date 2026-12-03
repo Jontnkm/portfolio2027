@@ -30,7 +30,7 @@ export default function Hero() {
       const obj = { v: 0 }, end = Number(dd.dataset.v)
       gsap.to(obj, { v: end, duration: 1.6, ease: 'power2.out', snap: { v: 1 }, onUpdate: () => { dd.textContent = String(obj.v) }, scrollTrigger: { trigger: dd, start: 'top 92%' } })
     })
-    gsap.from('.stats .rule', { scaleX: 0, duration: 1, ease: 'power3.inOut', stagger: 0.12, scrollTrigger: { trigger: '.stats', start: 'top 92%' } })
+    gsap.from('.stats > div', { '--rule': 0, duration: 1, ease: 'power3.inOut', stagger: 0.12, scrollTrigger: { trigger: '.stats', start: 'top 92%' } })
 
     // stamps wobble on hover
     const stamps = gsap.utils.toArray<HTMLElement>('.stamp')
@@ -66,9 +66,9 @@ export default function Hero() {
           </ul>
         </div>
         <dl className="stats">
-          <div><dt>전체 프로젝트</dt><dd className="num" data-v={stats.total}>{stats.total}</dd><span className="rule" aria-hidden="true" /></div>
-          <div><dt>웹접근성 인증마크</dt><dd className="num" data-v={stats.certified}>{stats.certified}</dd><span className="rule" aria-hidden="true" /></div>
-          <div><dt>UI/UX PL 역할</dt><dd className="num" data-v={stats.pl}>{stats.pl}</dd><span className="rule" aria-hidden="true" /></div>
+          <div><dt>전체 프로젝트</dt><dd className="num" data-v={stats.total}>{stats.total}</dd></div>
+          <div><dt>웹접근성 인증마크</dt><dd className="num" data-v={stats.certified}>{stats.certified}</dd></div>
+          <div><dt>UI/UX PL 역할</dt><dd className="num" data-v={stats.pl}>{stats.pl}</dd></div>
         </dl>
       </div>
     </section>

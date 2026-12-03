@@ -63,7 +63,7 @@ export default function Layout() {
       </main>
       <footer className="site-footer pad">
         <span>© 2026 {profile.name}</span>
-        <span>React로 직접 만들었습니다 · <a href="https://github.com/Jontnkm/portfolio2027">소스 보기</a></span>
+        <span>React로 직접 만들었습니다 · <a className="tap" href="https://github.com/Jontnkm/portfolio2027">소스 보기</a></span>
       </footer>
     </>
   )

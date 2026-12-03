@@ -49,7 +49,7 @@ export default function Accessibility() {
               <tbody>
                 {certified.map(p => (
                   <tr key={p.slug}>
-                    <td>{p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.name}</a> : p.name}</td>
+                    <td>{p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.name}<span className="visually-hidden">(새 창)</span></a> : p.name}</td>
                     <td>{p.sector}</td>
                     <td>{p.role}</td>
                     <td className="num">{p.contribution}%</td>

@@ -37,7 +37,7 @@ export default function Contact() {
           {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : <span>이메일 주소를 profile.ts에 넣어 주세요</span>}
         </p>
         <div className="btns">
-          <MagneticLink className="btn primary" href={profile.github} target="_blank" rel="noreferrer">GitHub</MagneticLink>
+          <MagneticLink className="btn primary" href={profile.github} target="_blank" rel="noreferrer">GitHub<span className="visually-hidden">(새 창)</span></MagneticLink>
         </div>
       </div>
     </section>

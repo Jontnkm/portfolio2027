@@ -53,11 +53,14 @@ export default function A11yBand() {
               const p = r.max ? r.value / r.max : r.value / 100
               return (
                 <div className="ring" key={r.label} data-p={p} data-v={r.value}>
-                  <svg viewBox="0 0 100 100" aria-hidden="true">
-                    <circle className="bg" cx="50" cy="50" r={R} />
-                    <circle className="fg" cx="50" cy="50" r={R} strokeDasharray={C} strokeDashoffset={C * (1 - p)} />
-                  </svg>
-                  <div><span className="num"><b>{r.value}</b>{r.unit}</span><span>{r.label}</span></div>
+                  <div className="dial">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                      <circle className="bg" cx="50" cy="50" r={R} />
+                      <circle className="fg" cx="50" cy="50" r={R} strokeDasharray={C} strokeDashoffset={C * (1 - p)} />
+                    </svg>
+                    <span className="num"><b>{r.value}</b><small>{r.unit}</small></span>
+                  </div>
+                  <span className="lbl">{r.label}</span>
                 </div>
               )
             })}
