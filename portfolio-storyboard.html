@@ -1,0 +1,403 @@
+<title>포트폴리오 리뉴얼 스토리보드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE work: a director's storyboard sheet handed to the client
+   IDEA a printed storyboard: numbered frames drawn in grey, annotated in red pen
+   PICTURE the full flow strip of 7 scene thumbnails across the top, each a mini wireframe
+   COLOUR white paper, black ink, signal red annotations, one grey for wireframes
+   TYPE Archivo (wide, heavy) for numerals and titles + Noto Sans KR text
+   LAYOUT laptop: title band, flow strip full width, then each scene = frame left + notes right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#666,#a3a3a3);--line:light-dark(#111,#e9e9e9);--wf:light-dark(#e9e9e9,#262626);--wf2:light-dark(#cfcfcf,#3d3d3d);--paper:light-dark(#fafafa,#161616);--red:light-dark(#e4002b,#ff3d5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo","Noto Sans KR",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Archivo","Noto Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:900;font-stretch:112%}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.top{border-top:10px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.lede{font-size:18px;margin-top:14px;max-width:38em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line)}
+.facts div{padding:12px 12px 0 0}
+.facts b{display:block;font-size:clamp(36px,5vw,56px);font-weight:900;font-stretch:118%;line-height:1;color:var(--red)}
+.facts span{font-size:14px;color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory}
+.strip a{color:inherit;text-decoration:none;scroll-snap-align:start}
+.strip .mini{aspect-ratio:3/4;border:2px solid var(--line);background:var(--paper);padding:8px;display:flex;flex-direction:column;gap:5px}
+.strip a:hover .mini,.strip a:focus-visible .mini{border-color:var(--red)}
+.strip a:focus-visible{outline:none}
+.strip .n{font-weight:900;font-stretch:118%;font-size:22px;margin-top:6px;display:block}
+.strip .t{font-size:14px;color:var(--mute)}
+.b{background:var(--wf);border-radius:2px}.b2{background:var(--wf2);border-radius:2px}.r{background:var(--red);border-radius:2px}
+.row{display:flex;gap:5px}.row>*{flex:1}
+.scene{border-top:2px solid var(--line)}
+.sc{display:grid;grid-template-columns:72px minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.num{font-weight:900;font-stretch:125%;font-size:56px;line-height:.9;color:var(--red)}
+.num small{display:block;font-size:13px;font-stretch:100%;color:var(--mute);font-weight:500;margin-top:6px}
+.wf{border:2px solid var(--line);background:var(--paper);border-radius:6px;overflow:hidden}
+.bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:2px solid var(--line);font-size:13px;color:var(--mute)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--wf2)}
+.bar span{margin-left:8px;overflow-wrap:anywhere}
+.can{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:300px;position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:12px;flex-wrap:wrap}
+.nav b{font-weight:900;font-stretch:118%}
+.nav span{display:flex;gap:14px;flex-wrap:wrap}
+.big{font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.15;letter-spacing:-.02em}
+.sm{font-size:13px;color:var(--mute)}
+.chip{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chip.red{border-color:var(--red);color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{border:1.5px solid var(--wf2);padding:8px;font-size:13px}
+.stats b{display:block;font-size:24px;font-weight:900;font-stretch:118%}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font-size:13px;padding:6px 12px;border:1.5px solid var(--line);border-radius:4px}
+.btn.p{background:var(--ink);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{border:1.5px solid var(--wf2);padding:10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.card .ph{aspect-ratio:16/10}
+.pen{position:absolute;color:var(--red);font-size:13px;font-weight:700;border:1.5px solid var(--red);border-radius:4px;padding:2px 7px;background:var(--bg);line-height:1.4}
+.notes{display:grid;gap:14px}
+.notes h2{margin-bottom:2px}
+.notes dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px 12px;font-size:15px}
+.notes dt{font-weight:700;color:var(--red)}
+.notes dd{margin:0}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--wf);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.why{font-size:15px;border-left:3px solid var(--red);padding-left:12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:start}
+.phone{border:2px solid var(--line);border-radius:18px;padding:12px 8px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.phone .card{padding:6px}
+.meter{height:8px;background:var(--wf);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--red)}
+.chk{list-style:none;margin:0;padding:0;font-size:13px;display:grid;gap:4px}
+.chk li::before{content:"✓ ";color:var(--red);font-weight:900}
+.ring{width:64px;height:64px;border-radius:50%;border:6px solid var(--red);display:grid;place-items:center;font-weight:900;font-size:18px}
+.data h2{margin-bottom:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{font:inherit;font-size:14px;padding:8px 16px;min-height:40px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--line);padding:8px 10px 8px 0;font-size:14px;color:var(--mute)}
+td{border-bottom:1px solid var(--wf2);padding:9px 10px 9px 0;vertical-align:top}
+td.pct{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mark{color:var(--red);font-weight:700;white-space:nowrap}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:0 32px}
+.tech div{border-top:2px solid var(--line);padding:12px 0 18px}
+.tech h3{margin-bottom:6px}
+.tech p{font-size:15px}
+pre{overflow-x:auto;background:var(--paper);border:2px solid var(--line);padding:16px;font:14px/1.5 ui-monospace,Consolas,monospace;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+ol.steps{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:16px}
+ol.steps li::marker{color:var(--red);font-weight:900}
+.foot{font-size:14px;color:var(--mute);border-top:2px solid var(--line)}
+@media(max-width:900px){.head{grid-template-columns:1fr;gap:20px}.sc{grid-template-columns:1fr;gap:16px}.num{font-size:44px}.num small{display:inline;margin-left:10px}.strip{grid-template-columns:repeat(7,128px)}.two{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--wf2)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.cards{grid-template-columns:1fr 1fr}.cards .card:nth-child(3){display:none}.split{grid-template-columns:1fr}.phone{max-width:180px}.can{padding:14px}.pen{position:static;align-self:flex-start}}
+@media(prefers-reduced-motion:no-preference){.strip .mini{transition:border-color .15s}}
+</style>
+
+<header class="band top">
+ <div class="in">
+  <div class="head">
+   <div>
+    <p class="sm" style="font-size:15px">김태형 포트폴리오 · React 리뉴얼 제안</p>
+    <h1 style="margin-top:8px">접근성을 말로 하지 않고, 사이트로 증명하는 포트폴리오</h1>
+    <p class="lede">지금 사이트의 강점은 공공 서비스 인증 실적과 PL 경험입니다. 그런데 화면은 로고와 스크롤 연출 위주라 그 강점이 잘 안 보입니다. 새 사이트는 <b>실적은 숫자로, 역할은 사례로, 접근성은 사이트 자체로</b> 보여주는 구성을 제안합니다.</p>
+   </div>
+   <div class="facts" aria-label="기존 사이트에서 뽑은 핵심 수치">
+    <div><b>15</b><span>공개 프로젝트</span></div>
+    <div><b>12</b><span>웹표준·접근성 인증마크</span></div>
+    <div><b>4</b><span>UI/UX PL 수행</span></div>
+   </div>
+  </div>
+
+  <nav class="strip" aria-label="장면 목록">
+   <a href="#s1"><div class="mini"><div class="row"><div class="b2" style="height:5px"></div></div><div class="b2" style="height:16px;margin-top:10px"></div><div class="b2" style="height:16px;width:70%"></div><div class="row" style="margin-top:auto"><div class="r" style="height:22px"></div><div class="b" style="height:22px"></div><div class="b" style="height:22px"></div></div></div><span class="n">S1</span><span class="t">첫 화면</span></a>
+   <a href="#s2"><div class="mini"><div class="b2" style="height:8px;width:50%"></div><div class="b" style="flex:1"></div><div class="b" style="flex:1"></div><div class="b" style="flex:1"></div></div><span class="n">S2</span><span class="t">대표 사례 3</span></a>
+   <a href="#s3"><div class="mini"><div class="row"><div class="r" style="height:6px"></div><div class="b2" style="height:6px"></div><div class="b2" style="height:6px"></div></div><div class="row" style="flex:1"><div class="b"></div><div class="b"></div></div><div class="row" style="flex:1"><div class="b"></div><div class="b"></div></div><div class="row" style="flex:1"><div class="b"></div><div class="b"></div></div></div><span class="n">S3</span><span class="t">전체 작업</span></a>
+   <a href="#s4"><div class="mini"><div class="b2" style="height:10px;width:80%"></div><div class="b" style="height:40%"></div><div class="r" style="height:5px;width:90%"></div><div class="b2" style="height:4px"></div><div class="b2" style="height:4px;width:70%"></div><div class="b2" style="height:4px"></div></div><span class="n">S4</span><span class="t">사례 상세</span></a>
+   <a href="#s5"><div class="mini"><div class="b2" style="height:8px;width:60%"></div><div class="row" style="flex:1"><div class="b"></div><div class="b"></div><div class="b"></div></div><div class="row" style="height:30%"><div class="b"></div><div class="b"></div></div></div><span class="n">S5</span><span class="t">일하는 방식</span></a>
+   <a href="#s6"><div class="mini"><div class="row" style="height:40%"><div class="r" style="border-radius:50%"></div><div class="b" style="border-radius:50%"></div></div><div class="b2" style="height:4px"></div><div class="b2" style="height:4px"></div><div class="b2" style="height:4px;width:60%"></div></div><span class="n">S6</span><span class="t">접근성 선언</span></a>
+   <a href="#s7"><div class="mini"><div class="b2" style="height:20px;margin-top:20%"></div><div class="row" style="margin-top:8px"><div class="r" style="height:16px"></div><div class="b" style="height:16px"></div></div><div class="b" style="height:4px;margin-top:auto"></div></div><span class="n">S7</span><span class="t">연락처</span></a>
+  </nav>
+ </div>
+</header>
+
+<!-- S1 -->
+<section class="band scene" id="s1"><div class="in sc">
+ <div class="num">S1<small>첫 화면</small></div>
+ <div class="wf"><div class="bar"><i></i><i></i><i></i><span>/</span></div>
+  <div class="can">
+   <div class="nav"><b>TH.KIM</b><span><span>Work</span><span>About</span><span>Contact</span><span class="chip">모션 끄기</span></span></div>
+   <p class="sm" style="margin-top:14px">웹 퍼블리셔 · UI 개발자</p>
+   <p class="big">모두가 쓸 수 있는 화면을<br>끝까지 책임지고 만듭니다.</p>
+   <div class="stats"><div><b>15</b>공개 프로젝트</div><div><b>12</b>인증마크 획득</div><div><b>4</b>PL 수행</div></div>
+   <div class="btns"><span class="btn p">대표 작업 보기</span><span class="btn">이력서 PDF</span></div>
+   <span class="pen" style="right:14px;top:56px">로딩 화면 없이 바로 보이게</span>
+  </div></div>
+ <div class="notes">
+  <h2>3초 안에 누구인지 보이게</h2>
+  <dl>
+   <dt>목적</dt><dd>채용 담당자가 스크롤 전에 직무, 강점, 실적을 파악</dd>
+   <dt>담을 것</dt><dd>직무 한 줄, 핵심 문장, 수치 3개, 행동 버튼 2개</dd>
+   <dt>인터랙션</dt><dd>숫자 카운트업 1회. 헤더의 <b>모션 끄기</b> 토글은 OS의 동작 줄이기 설정도 따름</dd>
+   <dt>컴포넌트</dt><dd><code>&lt;Hero&gt;</code> <code>&lt;StatCounter&gt;</code> <code>&lt;MotionToggle&gt;</code></dd>
+  </dl>
+  <p class="why">기존 사이트는 로딩 화면, 영문 타이틀, 긴 스크롤을 지나야 실적이 나옵니다. 가장 강한 숫자를 첫 화면으로 올렸어요.</p>
+ </div>
+</div></section>
+
+<!-- S2 -->
+<section class="band scene" id="s2"><div class="in sc">
+ <div class="num">S2<small>대표 사례</small></div>
+ <div class="wf"><div class="bar"><i></i><i></i><i></i><span>/#featured</span></div>
+  <div class="can">
+   <h3>대표 작업</h3>
+   <div class="cards">
+    <div class="card"><div class="b ph"></div><b>체육인복지지원포털</b><div><span class="chip red">PL</span> <span class="chip">인증</span></div><span class="sm">기여도 100%</span></div>
+    <div class="card"><div class="b ph"></div><b>대학입시포털 ADIGA</b><div><span class="chip red">PL</span> <span class="chip">인증</span></div><span class="sm">기여도 100%</span></div>
+    <div class="card"><div class="b ph"></div><b>한국마사회 홈페이지</b><div><span class="chip">인증</span></div><span class="sm">기여도 100%</span></div>
+   </div>
+   <span class="pen" style="right:14px;top:14px">로고 대신 실제 화면 캡처</span>
+  </div></div>
+ <div class="notes">
+  <h2>15개를 나열하기 전에 3개를 깊게</h2>
+  <dl>
+   <dt>목적</dt><dd>PL 경험과 인증 실적이 겹치는 작업을 앞에 세움</dd>
+   <dt>선정 기준</dt><dd>PL 수행, 기여도 100%, 인증마크를 모두 갖춘 작업 우선. 셋째 자리는 공항철도 예약시스템도 후보</dd>
+   <dt>인터랙션</dt><dd>카드 전체가 <code>/work/:slug</code> 상세로 이동. 외부 사이트 링크는 상세 안으로</dd>
+   <dt>컴포넌트</dt><dd><code>&lt;FeaturedWork&gt;</code> <code>&lt;ProjectCard&gt;</code></dd>
+  </dl>
+ </div>
+</div></section>
+
+<!-- S3 -->
+<section class="band scene" id="s3"><div class="in sc">
+ <div class="num">S3<small>전체 작업</small></div>
+ <div class="wf"><div class="bar"><i></i><i></i><i></i><span>/work</span></div>
+  <div class="can">
+   <div class="split">
+    <div style="display:flex;flex-direction:column;gap:10px">
+     <div><span class="chip on">전체 15</span> <span class="chip">인증 12</span> <span class="chip">PL 4</span> <span class="chip">공공</span> <span class="chip">민간</span></div>
+     <div class="cards">
+      <div class="card"><b>국민체력100</b><span class="sm">공공 · 100%</span><span class="chip" style="align-self:start">인증</span></div>
+      <div class="card"><b>스포츠강좌이용권</b><span class="sm">공공 · 100%</span><span class="chip" style="align-self:start">인증</span></div>
+      <div class="card"><b>SK BTV우리동네광고</b><span class="sm">민간 · 50%</span><span class="chip red" style="align-self:start">PL</span></div>
+     </div>
+    </div>
+    <div class="phone" aria-label="모바일 화면 예시">
+     <div class="b2" style="height:6px;width:40%;align-self:center"></div>
+     <div class="card"><b>국민체력100</b><span class="sm">공공 · 100% · 인증</span></div>
+     <div class="card"><b>체육지도자연수</b><span class="sm">공공 · 100% · 인증</span></div>
+     <div class="card"><b>모두의코딩</b><span class="sm">민간 · 100%</span></div>
+    </div>
+   </div>
+   <span class="pen" style="right:14px;bottom:14px">모바일에서도 정보가 다 보임</span>
+  </div></div>
+ <div class="notes">
+  <h2>호버 없이 다 보이는 목록</h2>
+  <dl>
+   <dt>목적</dt><dd>전체 실적을 빠르게 훑고 원하는 조건으로 좁힘</dd>
+   <dt>담을 것</dt><dd>이름, 분류, 역할, 기여도, 인증 여부를 카드에 항상 표시</dd>
+   <dt>인터랙션</dt><dd>필터 칩은 <code>aria-pressed</code> 버튼, 결과 수는 <code>aria-live</code>로 안내. 필터 상태는 URL 쿼리에 저장</dd>
+   <dt>컴포넌트</dt><dd><code>&lt;WorkFilter&gt;</code> <code>&lt;ProjectGrid&gt;</code></dd>
+  </dl>
+  <p class="why">기존 사이트는 기여도와 인증 정보가 마우스 호버에만 있어 휴대폰에서는 보이지 않았어요.</p>
+ </div>
+</div></section>
+
+<!-- S4 -->
+<section class="band scene" id="s4"><div class="in sc">
+ <div class="num">S4<small>사례 상세</small></div>
+ <div class="wf"><div class="bar"><i></i><i></i><i></i><span>/work/spowell</span></div>
+  <div class="can">
+   <p class="sm">← 전체 작업</p>
+   <p class="big">체육인복지지원포털</p>
+   <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px">
+    <div class="b" style="aspect-ratio:4/3"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+     <div><b>역할</b> UI/UX PL · 퍼블리싱</div>
+     <div><b>기여도</b> 100%<div class="meter"><i style="width:100%"></i></div></div>
+     <ul class="chk"><li>웹표준·접근성 인증마크</li><li>키보드 탐색 전 구간</li><li>반응형</li></ul>
+    </div>
+   </div>
+   <div class="b2" style="height:6px"></div><div class="b2" style="height:6px;width:80%"></div>
+   <span class="pen" style="right:14px;top:14px">문제 → 역할 → 해결 → 결과</span>
+  </div></div>
+ <div class="notes">
+  <h2>로고 한 장을 사례 한 편으로</h2>
+  <dl>
+   <dt>목적</dt><dd>"무엇을 했는가"를 넘어 "어떻게 판단했는가"를 보여줌</dd>
+   <dt>구성</dt><dd>개요(기간, 팀 규모, 기술) → 맡은 역할 → 어려웠던 점과 해결 → 결과(인증, 오픈) → 화면 캡처 → 실제 사이트 링크</dd>
+   <dt>직접 채울 것</dt><dd>기간, 팀 규모, 구체적 해결 사례. 대표 3개만 이 형식으로 쓰고 나머지는 요약 카드로 충분</dd>
+   <dt>컴포넌트</dt><dd><code>&lt;CaseStudy&gt;</code> <code>&lt;ContributionMeter&gt;</code>, 본문은 MDX</dd>
+  </dl>
+ </div>
+</div></section>
+
+<!-- S5 -->
+<section class="band scene" id="s5"><div class="in sc">
+ <div class="num">S5<small>일하는 방식</small></div>
+ <div class="wf"><div class="bar"><i></i><i></i><i></i><span>/#about</span></div>
+  <div class="can">
+   <h3>이렇게 일합니다</h3>
+   <div class="cards">
+    <div class="card"><b>견고한 마크업</b><span class="sm">어떤 백엔드 환경에서도 깨지지 않는 UI 구조</span></div>
+    <div class="card"><b>접근성 기본값</b><span class="sm">인증 기준을 처음부터 설계에 반영</span></div>
+    <div class="card"><b>프로젝트 리딩</b><span class="sm">디자인, 개발, 기획 사이의 기준 정리</span></div>
+   </div>
+   <div class="row" style="font-size:13px;flex-wrap:wrap;gap:6px">
+    <span class="chip">HTML5</span><span class="chip">CSS3·SCSS</span><span class="chip">JavaScript</span><span class="chip red">React</span><span class="chip">Thymeleaf</span><span class="chip">jQuery</span><span class="chip">Gulp</span><span class="chip">Figma</span><span class="chip">Git·SVN</span><span class="chip">Confluence</span>
+   </div>
+   <span class="pen" style="right:14px;top:14px">아이콘 대신 쓰인 프로젝트 연결</span>
+  </div></div>
+ <div class="notes">
+  <h2>소개글을 원칙 3개로 압축</h2>
+  <dl>
+   <dt>목적</dt><dd>기존 소개 문단의 세 가지 주장을 각각 증거와 묶음</dd>
+   <dt>담을 것</dt><dd>원칙마다 근거가 되는 프로젝트 링크 1~2개. 기술은 로고 아이콘 대신 텍스트 칩으로, 누르면 해당 기술을 쓴 작업만 필터</dd>
+   <dt>컴포넌트</dt><dd><code>&lt;Principles&gt;</code> <code>&lt;SkillChips&gt;</code></dd>
+  </dl>
+ </div>
+</div></section>
+
+<!-- S6 -->
+<section class="band scene" id="s6"><div class="in sc">
+ <div class="num">S6<small>접근성 선언</small></div>
+ <div class="wf"><div class="bar"><i></i><i></i><i></i><span>/accessibility</span></div>
+  <div class="can">
+   <h3>이 사이트의 접근성</h3>
+   <div class="row" style="align-items:center;gap:16px;flex:0">
+    <div class="ring" style="flex:0 0 64px">100</div>
+    <div class="ring" style="flex:0 0 64px;border-color:var(--wf2)">100</div>
+    <span class="sm" style="flex:1">Lighthouse 접근성 · 성능 점수 (배포 시 자동 측정)</span>
+   </div>
+   <ul class="chk"><li>키보드만으로 모든 기능 사용</li><li>스크린리더(NVDA, VoiceOver) 확인</li><li>명도 대비 4.5:1 이상</li><li>동작 줄이기 설정 존중</li><li>본문 바로가기 링크</li></ul>
+   <span class="pen" style="right:14px;top:14px">차별점이 되는 장면</span>
+  </div></div>
+ <div class="notes">
+  <h2>사이트 자체를 증거물로</h2>
+  <dl>
+   <dt>목적</dt><dd>접근성 전문성을 주장이 아닌 검증 결과로 제시</dd>
+   <dt>담을 것</dt><dd>점검 항목, 테스트한 보조기기, KWCAG 2.2 기준 준수 내역, 실제 측정 점수</dd>
+   <dt>구현</dt><dd>GitHub Actions에서 Lighthouse CI와 axe 검사를 돌려 결과 JSON을 이 페이지가 읽음</dd>
+   <dt>컴포넌트</dt><dd><code>&lt;A11yReport&gt;</code> <code>&lt;SkipLink&gt;</code></dd>
+  </dl>
+  <p class="why">같은 경력의 퍼블리셔들과 가장 크게 달라지는 장면이에요. 점수는 꾸미지 않고 실제 측정값만 씁니다.</p>
+ </div>
+</div></section>
+
+<!-- S7 -->
+<section class="band scene" id="s7"><div class="in sc">
+ <div class="num">S7<small>연락처</small></div>
+ <div class="wf"><div class="bar"><i></i><i></i><i></i><span>/#contact</span></div>
+  <div class="can" style="justify-content:center">
+   <p class="sm">함께 일할 팀을 찾고 있습니다</p>
+   <p class="big">메일 주소 크게 한 줄</p>
+   <div class="btns"><span class="btn p">메일 주소 복사</span><span class="btn">GitHub</span><span class="btn">이력서 PDF</span></div>
+   <div class="b2" style="height:1.5px;margin-top:30px"></div>
+   <p class="sm">© 2026 김태형 · React로 직접 만들었습니다 · 소스 보기</p>
+   <span class="pen" style="right:14px;top:14px">기존 사이트에 없던 장면</span>
+  </div></div>
+ <div class="notes">
+  <h2>다음 행동이 있는 마지막 화면</h2>
+  <dl>
+   <dt>목적</dt><dd>본 사람이 바로 연락하거나 이력서를 받게 함</dd>
+   <dt>담을 것</dt><dd>이메일(텍스트로도 노출), GitHub, 블로그, 이력서 PDF, 이 사이트 소스 링크</dd>
+   <dt>컴포넌트</dt><dd><code>&lt;Contact&gt;</code> <code>&lt;CopyButton&gt;</code> <code>&lt;Footer&gt;</code></dd>
+  </dl>
+ </div>
+</div></section>
+
+<section class="band scene data" id="data"><div class="in">
+ <h2>프로젝트 데이터 초안</h2>
+ <p style="max-width:42em">기존 사이트의 15개 작업을 <code>projects.ts</code> 한 파일로 옮긴 모습입니다. S2, S3, S4가 모두 이 데이터를 읽어요. 아래 필터는 S3에서 제안한 동작 그대로예요.</p>
+ <div class="filters" role="group" aria-label="프로젝트 필터">
+  <button type="button" data-f="all" aria-pressed="true">전체</button>
+  <button type="button" data-f="cert" aria-pressed="false">인증마크</button>
+  <button type="button" data-f="pl" aria-pressed="false">PL 수행</button>
+  <button type="button" data-f="pub" aria-pressed="false">공공</button>
+  <button type="button" data-f="pri" aria-pressed="false">민간</button>
+ </div>
+ <p class="sm" id="count" aria-live="polite"></p>
+ <div class="scroll"><table class="stack"><thead><tr><th>프로젝트</th><th>분류</th><th>역할</th><th>기여도</th><th>인증마크</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+
+<section class="band scene" id="tech"><div class="in">
+ <h2>React로 어떻게 만들까</h2>
+ <div class="tech" style="margin-top:18px">
+  <div><h3>Vite + React + TypeScript</h3><p>정적 사이트라 Next.js까지는 필요 없어요. 빌드가 빠르고 GitHub Pages 배포가 단순합니다.</p></div>
+  <div><h3>React Router</h3><p><code>/</code>, <code>/work</code>, <code>/work/:slug</code>, <code>/accessibility</code> 네 경로. Pages에서는 404 대응을 위해 HashRouter나 404.html 복사가 필요해요.</p></div>
+  <div><h3>Motion + 동작 줄이기</h3><p>GSAP 스크롤 연출 대신 Motion의 <code>useReducedMotion</code>으로 절제된 진입 효과만. 토글 상태는 Context로 공유.</p></div>
+  <div><h3>MDX 사례 글</h3><p>대표 사례 본문은 MDX로 써서 코드 수정 없이 글만 고치면 되게.</p></div>
+  <div><h3>폰트 경량화</h3><p>Pretendard GOV는 다이나믹 서브셋 woff2를 CDN으로. 기존 저장소의 104MB 폰트 폴더는 가져오지 않아요.</p></div>
+  <div><h3>자동 점검과 배포</h3><p>main에 푸시하면 Actions가 빌드, Lighthouse CI, axe 검사 후 Pages에 배포. 결과는 S6이 읽음.</p></div>
+ </div>
+ <div class="two" style="margin-top:28px">
+  <pre>src/
+  data/projects.ts
+  content/work/*.mdx
+  components/
+    Hero.tsx  StatCounter.tsx
+    ProjectCard.tsx  WorkFilter.tsx
+    CaseStudy.tsx  A11yReport.tsx
+    MotionToggle.tsx  SkipLink.tsx
+  pages/
+    Home.tsx  Work.tsx
+    WorkDetail.tsx  Accessibility.tsx
+  App.tsx</pre>
+  <div>
+   <h3 style="margin-bottom:10px">진행 순서 제안</h3>
+   <ol class="steps">
+    <li>대표 사례 3개의 원고 쓰기 (기간, 팀, 역할, 해결 사례, 캡처)</li>
+    <li>Vite 프로젝트 생성, <code>projects.ts</code> 작성, Pages 배포 파이프라인부터 연결</li>
+    <li>S1, S3를 먼저 만들어 배포</li>
+    <li>S4 상세와 MDX 추가</li>
+    <li>S6 접근성 리포트와 자동 점검 연결</li>
+    <li>기존 <code>jk_portfolio</code> 주소는 새 사이트로 이동 안내</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<footer class="band foot"><div class="in">수치와 프로젝트 정보는 jontnkm.github.io/jk_portfolio에 게시된 내용 기준입니다. 와이어프레임의 문구는 제안용 초안이에요.</div></footer>
+
+<script>
+{
+const P=[
+ ["한국마사회 기업홈페이지","pub","퍼블리싱",100,1],
+ ["공항철도 예약시스템·홈페이지","pub","퍼블리싱",100,1],
+ ["체육인복지지원포털","pub","UI/UX PL",100,1],
+ ["렛츠런파크 서울","pub","퍼블리싱",50,1],
+ ["렛츠런파크 제주","pub","퍼블리싱",50,1],
+ ["렛츠런파크 부산경남","pub","퍼블리싱",50,1],
+ ["SK BTV우리동네광고","pri","UI/UX PL",50,0],
+ ["바로크레디트","pri","UI/UX PL",100,0],
+ ["대학입시포털 ADIGA","pub","UI/UX PL",100,1],
+ ["국민체력100 홈페이지·관리시스템","pub","퍼블리싱",100,1],
+ ["국민체육진흥공단","pub","퍼블리싱",80,1],
+ ["스포츠강좌이용권","pub","퍼블리싱",100,1],
+ ["체육지도자연수","pub","퍼블리싱",100,1],
+ ["불법스포츠토토신고센터","pub","퍼블리싱",100,1],
+ ["휴넷 모두의코딩","pri","퍼블리싱",100,0]
+];
+const rows=document.getElementById('rows'),count=document.getElementById('count');
+const test={all:()=>true,cert:p=>p[4],pl:p=>p[2].includes('PL'),pub:p=>p[1]==='pub',pri:p=>p[1]==='pri'};
+const render=f=>{
+ const list=P.filter(test[f]);
+ rows.innerHTML=list.map(p=>`<tr><td data-l="프로젝트"><b>${p[0]}</b></td><td data-l="분류">${p[1]==='pub'?'공공':'민간'}</td><td data-l="역할">${p[2]}</td><td data-l="기여도" class="pct">${p[3]}%</td><td data-l="인증마크">${p[4]?'<span class="mark">획득</span>':'<span class="sm">해당 없음</span>'}</td></tr>`).join('');
+ count.textContent=`${list.length}개 프로젝트`;
+};
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ render(b.dataset.f);
+}));
+render('all');
+}
+</script>
