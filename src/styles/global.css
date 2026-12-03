@@ -183,6 +183,8 @@ a.row:hover .n { transform: translateX(10px); }
 
 /* sub pages */
 .page-head { padding-top: 140px; padding-bottom: 48px; display: grid; gap: 18px; }
+/* auto margins on a grid item shrink it to its content; keep the full 1240px column */
+.page-head > .in { width: 100%; }
 .back { color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; }
 .meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 12px 0 0; }
 .meta-grid > div { border-top: 2px solid var(--line); padding-top: 14px; }
